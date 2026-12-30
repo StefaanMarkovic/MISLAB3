@@ -8,11 +8,13 @@ import '../widgets/category_card.dart';
 class CategoriesScreen extends StatefulWidget {
   final ValueChanged<MealCategory> onCategorySelected;
   final VoidCallback onRandomRecipe;
+  final VoidCallback onOpenFavorites;
+
 
   const CategoriesScreen({
     super.key,
     required this.onCategorySelected,
-    required this.onRandomRecipe,
+    required this.onRandomRecipe, required this.onOpenFavorites,
   });
 
   @override
@@ -43,12 +45,19 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
         title: const Text('Категории на јадења'),
         actions: [
           IconButton(
+            tooltip: 'Омилени рецепти',
+            icon: const Icon(Icons.favorite_outline),
+            onPressed: widget.onOpenFavorites,
+          ),
+          IconButton(
             tooltip: 'Рандом рецепт',
             icon: const Icon(Icons.casino_outlined),
             onPressed: widget.onRandomRecipe,
           ),
+
         ],
       ),
+
       body: Column(
         children: [
           Padding(

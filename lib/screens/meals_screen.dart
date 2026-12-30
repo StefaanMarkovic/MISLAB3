@@ -7,7 +7,7 @@ import '../models/meal.dart';
 import '../models/meal_category.dart';
 import '../services/meal_api_service.dart';
 import '../widgets/meal_card.dart';
-
+import '../services/favorites_service.dart';
 class MealsScreen extends StatefulWidget {
   final MealCategory category;
   final ValueChanged<MealSummary> onMealSelected;
@@ -129,9 +129,25 @@ class _MealsScreenState extends State<MealsScreen> {
                   itemCount: meals.length,
                   itemBuilder: (context, index) {
                     final meal = meals[index];
-                    return MealCard(
-                      meal: meal,
-                      onTap: () => widget.onMealSelected(meal),
+                    return ListenableBuilder(
+                      listenable: FavoritesService.instance,
+                      builder: (context, child) => MealCard(
+                        meal: meal,
+                        onTap: () => widget.onMealSelected(meal),
+                        isFavorite: FavoritesService.instance.isFavorite(meal.id),
+                        onFavoritePressed: () async {
+                          try {
+                            await FavoritesService.instance.toggle(meal);
+                          } catch (error) {
+                            if (!context.mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Не може да се зачува омилениот рецепт.'),
+                              ),
+                            );
+                          }
+                        },
+                      ),
                     );
                   },
                 );

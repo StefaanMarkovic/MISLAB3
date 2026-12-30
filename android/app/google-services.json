@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "271917758864",
+    "project_id": "mislab3-231196",
+    "storage_bucket": "mislab3-231196.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:271917758864:android:6f548b70f300e46318db15",
+        "android_client_info": {
+          "package_name": "com.example.recipe_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD46hPHtnQC4YHt6R62O6idDg5FgpGWDx0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

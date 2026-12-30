@@ -1,17 +1,26 @@
-# recipe_app
+## Лабораториска вежба 3
 
-A new Flutter project.
+Надградба на Flutter апликацијата за рецепти од претходната вежба.
 
-## Getting Started
+### Нови функционалности
 
-This project is a starting point for a Flutter application.
+- Означување рецепти како омилени и посебен екран со омилени рецепти.
+- Локално зачувување на омилените рецепти со SharedPreferences.
+- Поврзување со Firebase за Android и Web.
+- Дневен локален потсетник на Android, приближно во 09:00.
+- Прием на Firebase Cloud Messaging push нотификации на Android.
+- Допирање на нотификација отвора случаен рецепт.
 
-A few resources to get you started if this is your first Flutter project:
+### Screenshots
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Firebase push нотификација:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+![Firebase push](screenshots/1.png)
+
+Случаен рецепт отворен од нотификацијата:
+
+![Случаен рецепт](screenshots/2.png)
+
+Омилени рецепти:
+
+![Омилени рецепти](screenshots/3.png)
